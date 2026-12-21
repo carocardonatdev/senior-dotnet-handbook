@@ -1,0 +1,12 @@
+@page "/search"
+@inject IOptions<SiteOptions> Site
+
+<PageTitle>Search | @Site.Value.Name</PageTitle>
+
+<header class="page-header">
+  <h1><label for="search-box">Search questions</label></h1>
+  <input id="search-box" type="search" autocomplete="off" placeholder="Try deadlock or idempotent" data-search />
+  <p data-search-status role="status"></p>
+</header>
+<ul class="question-list" data-search-results></ul>
+<noscript><p>Search needs JavaScript. You can still browse every topic from the home page.</p></noscript>

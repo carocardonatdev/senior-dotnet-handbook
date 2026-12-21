@@ -1,0 +1,40 @@
+@inherits LayoutComponentBase
+@inject IOptions<SiteOptions> Site
+
+<a class="skip-link" href="@SkipTarget">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="">@Site.Value.Name</a>
+    <nav aria-label="Main">
+      <a href="">Topics</a>
+      <a href="practice/">Practice</a>
+      <a href="search/">Search</a>
+      <a href="about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap" tabindex="-1">
+  @Body
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>
+      @if (Site.Value.Author.Length > 0)
+      {
+        <text>Maintained by @Site.Value.Author. </text>
+      }
+      Your progress is saved only in this browser.
+    </p>
+    @if (Site.Value.RepositoryUrl.Length > 0)
+    {
+      <a href="@Site.Value.RepositoryUrl">Source on GitHub</a>
+    }
+  </div>
+</footer>
+
+@code {
+  [Inject] private NavigationManager Navigation { get; set; } = default!;
+
+  // <base href> would send a bare "#content" to the home page, so the link carries the current path.
+  private string SkipTarget => Navigation.ToBaseRelativePath(Navigation.Uri).Split('#')[0] + "#content";
+}

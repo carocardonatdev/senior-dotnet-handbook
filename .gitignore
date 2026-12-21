@@ -1,0 +1,57 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+artifacts/
+publish/
+dist/
+.wrangler/
+
+# Visual Studio, VS Code and Rider
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Tests and coverage
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+
+# NuGet packages
+*.nupkg
+*.snupkg
+
+# Logs, dumps and temporary files
+*.log
+*.binlog
+*.dmp
+*.gcdump
+*.tmp
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+*.pfx
+*.pubxml
+*.pubxml.user
+*.PublishSettings
+
+# Operating system
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini
+
+# Personal interview notes, never published
+private/

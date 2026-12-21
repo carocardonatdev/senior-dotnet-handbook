@@ -1,0 +1,82 @@
+@page "/questions/{TopicSlug}/{Slug}"
+@inject ContentCatalog Catalog
+@inject NavigationManager Navigation
+@inject IOptions<SiteOptions> Site
+
+@if (_question is not null)
+{
+  <PageTitle>@_question.Title | @Site.Value.Name</PageTitle>
+  <HeadContent><meta name="description" content="@_question.Summary" /></HeadContent>
+
+  <p class="back"><a href="topics/@_question.Topic.Slug/">Back to @_question.Topic.Title</a></p>
+
+  <article class="question" data-question-page="@_question.Id">
+    <header class="page-header">
+      <p class="board-meta">
+        <LevelBadge Level="_question.Level" />
+        <span>@_question.Topic.Title</span>
+      </p>
+      <h1>@_question.Title</h1>
+    </header>
+
+    <div class="answer" data-answer-source>
+      <p class="short-answer">@_question.Summary</p>
+      @((MarkupString)MarkdownRenderer.ToHtml(_question.Body))
+    </div>
+
+    <p class="actions">
+      <button class="button" type="button" data-mark="known" aria-pressed="false" hidden>I know this</button>
+      <button class="button button-quiet" type="button" data-mark="review" aria-pressed="false" hidden>Review later</button>
+    </p>
+  </article>
+
+  @if (_question.RelatedIds.Count > 0)
+  {
+    <section class="related">
+      <h2>Related questions</h2>
+      <ul class="question-list">
+        @foreach (var related in _question.RelatedIds.Select(id => Catalog.FindQuestion(id)!))
+        {
+          <li><a href="questions/@related.Id/">@related.Title</a></li>
+        }
+      </ul>
+    </section>
+  }
+
+  <nav class="neighbours" aria-label="More in @_question.Topic.Title">
+    @if (_previous is not null)
+    {
+      <a rel="prev" href="questions/@_previous.Id/"><span>Previous</span> @_previous.Title</a>
+    }
+    @if (_next is not null)
+    {
+      <a rel="next" href="questions/@_next.Id/"><span>Next</span> @_next.Title</a>
+    }
+  </nav>
+
+  @if (Site.Value.RepositoryUrl.Length > 0)
+  {
+    <p class="edit-link"><a href="@(Site.Value.RepositoryUrl)/edit/main/content/@(_question.Id).md">Suggest a change to this answer</a></p>
+  }
+}
+
+@code {
+  [Parameter] public string TopicSlug { get; set; } = "";
+  [Parameter] public string Slug { get; set; } = "";
+
+  private Question? _question;
+  private Question? _previous;
+  private Question? _next;
+
+  protected override void OnParametersSet()
+  {
+    _question = Catalog.FindQuestion($"{TopicSlug}/{Slug}");
+    if (_question is null)
+    {
+      Navigation.NotFound();
+      return;
+    }
+
+    (_previous, _next) = Catalog.Neighbours(_question);
+  }
+}

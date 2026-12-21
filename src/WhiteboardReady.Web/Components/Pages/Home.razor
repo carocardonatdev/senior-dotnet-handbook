@@ -1,0 +1,39 @@
+@page "/"
+@inject ContentCatalog Catalog
+@inject IOptions<SiteOptions> Site
+
+<PageTitle>@Site.Value.Name</PageTitle>
+<HeadContent><meta name="description" content="@Site.Value.Description" /></HeadContent>
+
+<section class="hero">
+  <h1>Get ready for your next senior .NET interview</h1>
+  <p>@Catalog.Questions.Count questions with answers you can say out loud, organised by topic and level.</p>
+  <p class="actions">
+    <a class="button" href="practice/">Start practicing</a>
+    <a class="button button-quiet" href="search/">Search questions</a>
+  </p>
+</section>
+
+@foreach (var group in Catalog.Topics.GroupBy(t => t.Group))
+{
+  <section class="topic-group">
+    @if (group.Key.Length > 0)
+    {
+      <h2>@group.Key</h2>
+    }
+    <ul class="topic-grid">
+      @foreach (var topic in group)
+      {
+        var count = Catalog.InTopic(topic.Slug).Count();
+        <li>
+          <a class="topic-card" href="topics/@topic.Slug/">
+            <TopicIcon Name="@topic.Icon" />
+            <span class="topic-title">@topic.Title</span>
+            <span class="topic-count">@count @(count == 1 ? "question" : "questions")</span>
+            <span class="topic-progress" data-progress="@topic.Slug" hidden></span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}

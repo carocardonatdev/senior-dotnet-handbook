@@ -1,0 +1,21 @@
+@page "/about"
+@inject IOptions<SiteOptions> Site
+
+<PageTitle>About | @Site.Value.Name</PageTitle>
+
+<header class="page-header">
+  <h1>About this site</h1>
+</header>
+<div class="answer">
+  <p>@Site.Value.Description</p>
+  <h2>How to use it</h2>
+  <p>
+    Read the question, answer it out loud, and only then show the answer. Mark it as known or leave it
+    for later, and practice mode will keep bringing back the ones you have not mastered.
+  </p>
+  <h2>How it is built</h2>
+  <p>
+    Every question is a Markdown file. A .NET 10 app turns the files into pages with Blazor
+    server-side rendering, and each push to the main branch validates, tests and publishes the site.
+  </p>
+</div>

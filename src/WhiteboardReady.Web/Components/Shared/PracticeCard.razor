@@ -1,0 +1,20 @@
+@* Starts with a real question so it works before (or without) JavaScript; site.js picks the next ones. *@
+<section class="board" data-practice data-id="@Question.Id" aria-label="Practice question">
+  <p class="board-meta">
+    <span data-level><LevelBadge Level="Question.Level" /></span>
+    <a data-topic href="topics/@Question.Topic.Slug/">@Question.Topic.Title</a>
+  </p>
+  <h1 class="board-question" data-title tabindex="-1">@Question.Title</h1>
+  <div class="answer" data-answer hidden></div>
+  <p class="actions">
+    <a class="button" data-reveal href="questions/@Question.Id/">Show answer</a>
+    <button class="button" type="button" data-mark="known" hidden>I knew it</button>
+    <button class="button button-quiet" type="button" data-mark="review" hidden>Review later</button>
+    <button class="button button-quiet" type="button" data-next hidden>Another question</button>
+  </p>
+  <p class="board-status" data-status role="status"></p>
+</section>
+
+@code {
+  [Parameter, EditorRequired] public Question Question { get; set; } = default!;
+}

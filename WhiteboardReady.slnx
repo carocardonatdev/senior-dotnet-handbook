@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WhiteboardReady.Core/WhiteboardReady.Core.csproj" />
+    <Project Path="src/WhiteboardReady.Web/WhiteboardReady.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WhiteboardReady.Tests/WhiteboardReady.Tests.csproj" />
+  </Folder>
+</Solution>

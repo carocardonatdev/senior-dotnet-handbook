@@ -1,0 +1,34 @@
+@page "/practice"
+@inject ContentCatalog Catalog
+@inject IOptions<SiteOptions> Site
+
+<PageTitle>Practice | @Site.Value.Name</PageTitle>
+
+<form class="filters" data-practice-filters>
+  <label>
+    Topic
+    <select name="topic">
+      <option value="">All topics</option>
+      @foreach (var topic in Catalog.Topics)
+      {
+        <option value="@topic.Slug">@topic.Title</option>
+      }
+    </select>
+  </label>
+  <label>
+    Level
+    <select name="level">
+      <option value="">All levels</option>
+      @foreach (var level in Enum.GetValues<Level>())
+      {
+        <option value="@level.ToString().ToLowerInvariant()">@level</option>
+      }
+    </select>
+  </label>
+  <label class="check"><input type="checkbox" name="skipKnown" checked /> Skip the ones I know</label>
+</form>
+
+@if (Catalog.Questions.Count > 0)
+{
+  <PracticeCard Question="Catalog.Questions[0]" />
+}

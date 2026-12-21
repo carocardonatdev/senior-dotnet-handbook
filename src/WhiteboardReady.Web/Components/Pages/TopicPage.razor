@@ -1,0 +1,65 @@
+@page "/topics/{Slug}"
+@inject ContentCatalog Catalog
+@inject NavigationManager Navigation
+@inject IOptions<SiteOptions> Site
+
+@if (_topic is not null)
+{
+  <PageTitle>@_topic.Title | @Site.Value.Name</PageTitle>
+  <HeadContent><meta name="description" content="@_topic.Description" /></HeadContent>
+
+  <header class="page-header">
+    <TopicIcon Name="@_topic.Icon" />
+    <h1>@_topic.Title</h1>
+    <p>@_topic.Description</p>
+    <p class="actions"><a class="button" href="practice/?topic=@_topic.Slug">Practice this topic</a></p>
+  </header>
+
+  <nav class="level-nav" aria-label="Levels">
+    @foreach (var group in Catalog.InTopic(_topic.Slug).GroupBy(q => q.Level))
+    {
+      <a href="topics/@_topic.Slug/#@Id(group.Key)"><LevelBadge Level="group.Key" /> @group.Count()</a>
+    }
+  </nav>
+
+  @foreach (var group in Catalog.InTopic(_topic.Slug).GroupBy(q => q.Level))
+  {
+    <section class="question-group" id="@Id(group.Key)">
+      <h2><LevelBadge Level="group.Key" /></h2>
+      <ul class="question-list">
+        @foreach (var question in group)
+        {
+          <li data-question="@question.Id">
+            <a href="questions/@question.Id/">
+              <span class="question-title">@question.Title</span>
+              <span class="question-summary">@question.Summary</span>
+            </a>
+            <span class="mark" data-mark-label></span>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (!Catalog.InTopic(_topic.Slug).Any())
+  {
+    <p>No questions here yet. Add a Markdown file to <code>content/@_topic.Slug/</code> to create the first one.</p>
+  }
+}
+
+@code {
+  [Parameter] public string Slug { get; set; } = "";
+
+  private Topic? _topic;
+
+  private static string Id(Level level) => level.ToString().ToLowerInvariant();
+
+  protected override void OnParametersSet()
+  {
+    _topic = Catalog.FindTopic(Slug);
+    if (_topic is null)
+    {
+      Navigation.NotFound();
+    }
+  }
+}
