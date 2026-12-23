@@ -3,7 +3,7 @@ title: You scaled a gRPC service to five pods, but only one receives traffic. Wh
 level: senior
 summary: gRPC sends many calls through one long-lived HTTP/2 connection, and a connection-level balancer assigns the whole connection to one pod. Balance by call, with a layer 7 proxy or in the client.
 tags: [grpc, http2, load-balancing, kubernetes]
-related: [api-protocols/grpc-deadlines-and-retries, devops/kubernetes-for-developers]
+related: [api-protocols/grpc-deadlines-and-retries, containers/kubernetes-for-developers]
 ---
 
 With HTTP/1.1, simultaneous calls use several connections, so spreading connections also spreads the work. HTTP/2 **multiplexes**: hundreds of calls share one connection. A normal Kubernetes `Service` balances connections, so everything goes to the pod that received the first one.

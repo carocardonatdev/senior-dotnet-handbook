@@ -3,7 +3,7 @@ title: How do containers communicate with each other, and where do you keep thei
 level: mid
 summary: On a network created by you, containers find each other by name. Data is kept in volumes, because the file system of a container disappears with it. Inside a container, localhost is the container itself.
 tags: [docker, networking, volumes, storage]
-related: [devops/docker-compose, devops/docker-commands, security/data-protection-keys]
+related: [containers/docker-compose, containers/docker-commands, security/data-protection-keys]
 ---
 
 **Networks**

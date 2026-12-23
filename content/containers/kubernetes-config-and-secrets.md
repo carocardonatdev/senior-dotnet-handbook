@@ -3,7 +3,7 @@ title: How do you give configuration and secrets to an application in Kubernetes
 level: mid
 summary: Normal configuration goes in a ConfigMap and passwords in a Secret, both outside the image. A Secret is only encoded in Base64, so protect who can read it or, better, keep the values in Key Vault.
 tags: [kubernetes, configmap, secrets, key-vault]
-related: [devops/kubernetes-manifests, azure/passwordless-access, security/leaked-secret, aspnet-core/options-pattern]
+related: [containers/kubernetes-manifests, azure/passwordless-access, security/leaked-secret, aspnet-core/options-pattern]
 ---
 
 | | ConfigMap | Secret |

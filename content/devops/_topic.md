@@ -1,7 +1,7 @@
 ---
 title: DevOps
 order: 55
-description: Containers, pipelines, releases and running services reliably.
+description: Pipelines, releases, infrastructure as code and running services reliably.
 group: Architecture and cloud
-icon: container
+icon: terminal
 ---

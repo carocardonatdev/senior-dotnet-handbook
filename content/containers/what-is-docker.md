@@ -3,7 +3,7 @@ title: What is a container, and how is it different from an image and a virtual 
 level: junior
 summary: An image is a package with your application and everything it needs. A container is that image running, as an isolated process. A virtual machine carries a complete operating system, while containers share the one of the host.
 tags: [docker, containers, images]
-related: [devops/docker-commands, devops/docker-for-dotnet, devops/what-is-kubernetes]
+related: [containers/docker-commands, containers/docker-for-dotnet, containers/what-is-kubernetes]
 ---
 
 If you program in C#, there is an easy comparison: **the image is the class and the container is the object**. From one image you can start many containers.

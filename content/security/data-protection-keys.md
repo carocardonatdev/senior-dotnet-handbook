@@ -3,7 +3,7 @@ title: Users are signed out after every deployment, or when the app runs on seve
 level: senior
 summary: The keys that encrypt the cookies are not shared or are lost on restart. Store the Data Protection keys in a common place, protect them with Key Vault and set the same application name on every instance.
 tags: [data-protection, cookies, aspnet-core, key-vault]
-related: [security/encryption-layers, azure/deployment-slots, devops/docker-for-dotnet]
+related: [security/encryption-layers, azure/deployment-slots, containers/docker-for-dotnet]
 ---
 
 ASP.NET Core encrypts authentication cookies and antiforgery tokens with **Data Protection**. Its keys are created automatically and, if you configure nothing, their location depends on where the app runs.

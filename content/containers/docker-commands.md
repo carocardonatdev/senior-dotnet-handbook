@@ -3,7 +3,7 @@ title: A container does not work as expected. Which Docker commands do you use t
 level: junior
 summary: Check whether it is running with docker ps -a, read its output with docker logs, look inside with docker exec and check its configuration with docker inspect. In most cases the logs already give the answer.
 tags: [docker, troubleshooting, commands]
-related: [devops/what-is-docker, devops/docker-network-and-volumes, devops/docker-for-dotnet]
+related: [containers/what-is-docker, containers/docker-network-and-volumes, containers/docker-for-dotnet]
 ---
 
 | Question | Command |

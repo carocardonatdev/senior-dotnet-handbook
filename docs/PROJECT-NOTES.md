@@ -28,11 +28,12 @@ A personal study site to prepare for **senior .NET developer interviews**: techn
 8. Restarted the Git history to a single commit: `81d9517 Senior .NET Handbook`.
 9. Compared the site with a real .NET job posting and added 42 questions: three new topics (`api-protocols`, `messaging`, `aws`) and more in csharp, data-access, architecture, security, testing, devops and ai-engineering. The new ones end with an "Official documentation" section.
 10. Added 21 introductory questions for the less familiar topics: Docker, Kubernetes, Terraform, Kafka, RabbitMQ, AWS, GraphQL, SignalR and Rx.NET.
+11. Moved the 12 Docker and Kubernetes questions from `devops` to a new topic, `containers`, so they are visible on the home page. Added 7 architecture questions, from the basics (layers, DDD, microservices) to queries across services and ADRs.
 
 ## What exists today
 
-- **20 topics, 442 questions**, each with level junior / mid / senior.
-- Topics: ai-engineering, angular, api-protocols, architecture, aspnet-core, aws, azure, behavioral, csharp, data-access, design-patterns, devops, interview-english, live-coding, messaging, oop, security, solid, system-design, testing.
+- **21 topics, 449 questions**, each with level junior / mid / senior.
+- Topics: ai-engineering, angular, api-protocols, architecture, aspnet-core, aws, azure, behavioral, containers, csharp, data-access, design-patterns, devops, interview-english, live-coding, messaging, oop, security, solid, system-design, testing.
 - Features: topic pages by level, question pages, search, practice mode (random question, show answer, mark as known or to review), progress in the browser, 404 page.
 - `private/mi-preparacion.md` (git-ignored): personal pitch, STAR story templates, a 4-week plan and before/after interview checklists. It never goes to GitHub.
 - `private/vacante-pragma.md` (git-ignored): the requirements of that posting, mapped to the questions that cover them, with a study order.

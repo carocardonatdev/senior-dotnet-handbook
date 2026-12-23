@@ -3,7 +3,7 @@ title: How would you configure autoscaling for an API in Kubernetes?
 level: senior
 summary: The HPA adds pods according to a metric, and the cluster autoscaler adds nodes when the pods do not fit. It depends on correct resource requests, because the CPU percentage is calculated from them.
 tags: [kubernetes, autoscaling, hpa, keda]
-related: [devops/kubernetes-for-developers, aspnet-core/health-checks, architecture/vertical-or-horizontal-scaling]
+related: [containers/kubernetes-for-developers, aspnet-core/health-checks, architecture/vertical-or-horizontal-scaling]
 ---
 
 | Component | Scales | According to |

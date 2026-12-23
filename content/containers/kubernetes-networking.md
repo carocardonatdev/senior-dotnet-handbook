@@ -3,7 +3,7 @@ title: How does a request from the internet reach your pod in Kubernetes?
 level: mid
 summary: It enters through a load balancer, a Gateway or Ingress chooses the service according to the host and path, and the Service sends it to a pod that is ready. Between services, the internal name is enough.
 tags: [kubernetes, networking, service, ingress, gateway-api]
-related: [devops/kubernetes-manifests, devops/kubernetes-for-developers, api-protocols/grpc-load-balancing]
+related: [containers/kubernetes-manifests, containers/kubernetes-for-developers, api-protocols/grpc-load-balancing]
 ---
 
 ```text

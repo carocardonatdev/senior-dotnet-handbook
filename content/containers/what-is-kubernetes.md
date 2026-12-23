@@ -3,7 +3,7 @@ title: What is Kubernetes, and what problem does it solve that Docker does not?
 level: junior
 summary: Docker runs containers on one machine. Kubernetes manages them across many. You declare what you want, for example three copies of the API, and it works constantly to keep it that way.
 tags: [kubernetes, containers, orchestration]
-related: [devops/what-is-docker, devops/kubernetes-for-developers, devops/kubernetes-manifests, azure/choose-compute]
+related: [containers/what-is-docker, containers/kubernetes-for-developers, containers/kubernetes-manifests, azure/choose-compute]
 ---
 
 With one container, Docker is enough. With forty services on ten machines, questions appear: where does each one go? What if a machine fails at 3 in the morning? How do I update without stopping?

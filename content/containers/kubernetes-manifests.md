@@ -3,7 +3,7 @@ title: Explain this Kubernetes Deployment line by line.
 level: mid
 summary: A manifest has four parts, which are the version, the kind, the metadata and the spec. In a Deployment, the spec says how many copies there are, how to recognise them by their labels and what each pod is like.
 tags: [kubernetes, deployment, yaml, labels]
-related: [devops/what-is-kubernetes, devops/kubernetes-networking, aspnet-core/health-checks, devops/kubernetes-autoscaling]
+related: [containers/what-is-kubernetes, containers/kubernetes-networking, aspnet-core/health-checks, containers/kubernetes-autoscaling]
 ---
 
 Being able to read a manifest aloud is a very common test in interviews.

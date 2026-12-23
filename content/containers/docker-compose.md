@@ -3,7 +3,7 @@ title: What is Docker Compose, and how would you use it in a .NET project?
 level: mid
 summary: It is a YAML file that describes several containers and starts them with one command. It is ideal for having the database, the broker and the API on your machine. In production, an orchestrator is normally used.
 tags: [docker, docker-compose, local-development]
-related: [devops/what-is-docker, devops/docker-network-and-volumes, testing/api-integration-tests]
+related: [containers/what-is-docker, containers/docker-network-and-volumes, testing/api-integration-tests]
 ---
 
 Without Compose, a new colleague installs SQL Server, RabbitMQ and Redis, and spends the morning on it. With Compose, they run `docker compose up`.

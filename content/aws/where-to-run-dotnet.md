@@ -3,7 +3,7 @@ title: Where would you run a .NET API in AWS?
 level: mid
 summary: ECS with Fargate is a good default for a container that receives constant traffic. Lambda for events and irregular traffic, EKS if the company already uses Kubernetes, and EC2 only when you need control of the machine.
 tags: [aws, ecs, fargate, lambda, eks]
-related: [azure/choose-compute, aws/lambda-cold-start, devops/what-is-docker]
+related: [azure/choose-compute, aws/lambda-cold-start, containers/what-is-docker]
 ---
 
 | Service | What you hand over | Similar in Azure | Good for |

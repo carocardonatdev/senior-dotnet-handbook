@@ -3,7 +3,7 @@ title: How do you update an application in Kubernetes without losing requests?
 level: senior
 summary: A rolling update replaces the pods gradually, but by itself it does not guarantee zero errors. You also need a readiness probe, an orderly shutdown and versions that can coexist.
 tags: [kubernetes, deployment, rolling-update, graceful-shutdown]
-related: [devops/kubernetes-manifests, devops/release-strategies, data-access/zero-downtime-migrations, aspnet-core/health-checks]
+related: [containers/kubernetes-manifests, devops/release-strategies, data-access/zero-downtime-migrations, aspnet-core/health-checks]
 ---
 
 When you change the image, the Deployment creates pods of the new version, waits until they are ready and removes old ones.
